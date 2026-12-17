@@ -148,9 +148,56 @@ body.dark .modal-card,body.dark .auth-card{background:#17212b;color:#f5f7fa}
 body.dark .modal-card input{background:#242f3d;color:#fff}
 body.dark .user-result{color:#f5f7fa;border-color:#263442}
 body.dark .setting-row{color:#e8eef5}
+
+/* Telegram Android-inspired authentication screens */
+.auth-screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;color:#222}
+.auth-welcome{width:min(360px,100%);min-height:min(680px,88dvh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px}
+.auth-plane{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:#3390ec;color:#fff;margin:0 auto 27px;box-shadow:0 5px 14px rgba(51,144,236,.18)}
+.auth-plane svg{width:69px;height:69px;transform:translate(-2px,1px)}
+.auth-plane.small{width:72px;height:72px;margin:0 auto 22px}
+.auth-plane.small svg{width:46px;height:46px}
+.auth-welcome h1{font-size:29px;line-height:1.2;font-weight:700;letter-spacing:-.5px;color:#222;margin:0 0 12px}
+.auth-welcome p{font-size:15px;line-height:1.45;color:#8a929a;margin:0 0 38px}
+.welcome-start{width:100%;height:48px;border:0;border-radius:7px;background:#3390ec;color:#fff;font-size:14px;font-weight:700;letter-spacing:.25px;cursor:pointer}
+.auth-card{width:min(390px,100%);max-height:92dvh;overflow:auto;background:#fff;color:#222;border:0;border-radius:0;padding:25px 22px 20px;box-shadow:none}
+.auth-card h1{text-align:center;color:#222;font-size:22px;font-weight:650;letter-spacing:0;margin:0 0 9px}
+.auth-card p{text-align:center;color:#89939c;font-size:14px;line-height:1.45;margin:0 auto 28px;max-width:310px}
+.auth-label{display:block;color:#3390ec;font-size:12px;font-weight:600;margin:15px 0 5px}
+.auth-card input:not(.hidden){width:100%;height:48px;margin:0;padding:0 13px;border:1px solid #dce2e7;border-radius:7px;background:#fff;color:#222;font-size:16px;outline:none}
+.auth-card input:focus{border-color:#3390ec;box-shadow:0 0 0 1px #3390ec}
+.auth-card .primary{width:100%;height:48px;margin-top:27px;padding:0;border-radius:7px;background:#3390ec;font-size:14px;letter-spacing:.2px}
+.auth-card .switch{display:block;margin:12px auto 0;padding:10px;color:#3390ec;font-size:13px}
+.auth-card .notice{text-align:center;color:#d9534f;margin-top:10px;min-height:18px}
+body.dark .auth-screen{background:#17212b;color:#f5f7fa}
+body.dark .auth-welcome h1,body.dark .auth-card h1{color:#f5f7fa}
+body.dark .auth-welcome p,body.dark .auth-card p{color:#9eacb8}
+body.dark .auth-card{background:#17212b;color:#f5f7fa}
+body.dark .auth-card input:not(.hidden){background:#202b36;border-color:#344453;color:#fff}
+@media(max-width:480px){
+ .auth-screen{padding:0}
+ .auth-welcome{min-height:100dvh;width:100%;padding:32px 28px}
+ .auth-card{width:100%;padding:28px 24px}
+ .auth-plane{width:108px;height:108px}
+}
 </style></head>
 <body>
-<div class="auth-screen" id="authScreen"><form class="auth-card" id="authForm"><h1>NEXUS</h1><p id="authCaption">Войди или создай аккаунт, чтобы общаться.</p><input id="email" type="email" placeholder="Электронная почта" required autocomplete="email"><input id="password" type="password" placeholder="Пароль (минимум 6 символов)" required minlength="6" autocomplete="current-password"><input id="displayName" class="hidden" placeholder="Как тебя зовут?" maxlength="32" autocomplete="nickname"><button class="primary" id="authSubmit">Войти</button><button type="button" class="switch" id="authSwitch">Нет аккаунта? Зарегистрироваться</button><div class="notice" id="authNotice"></div><p style="font-size:11px">Сначала настрой Supabase по инструкции в README.</p></form></div>
+<div class="auth-screen" id="authScreen">
+ <section class="auth-welcome" id="authWelcome">
+  <div class="auth-plane"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29.5 54 10c3-1.3 5.2 1.1 3.8 4.4L42.5 54c-1.1 2.8-4.1 3.1-5.8.7L26.4 40l-12.7-4.8C9.6 34.2 5.2 31 8 29.5Zm20.8 8.1 16.7-17.2-22.8 14.8 6.1 2.4Z" fill="currentColor"/></svg></div>
+  <h1>NEXUS</h1><p>Быстрый и безопасный мессенджер.<br>Общайся с кем угодно и где угодно.</p>
+  <button type="button" class="welcome-start" id="startMessaging">НАЧАТЬ ОБЩЕНИЕ</button>
+ </section>
+ <form class="auth-card hidden" id="authForm">
+  <div class="auth-plane small"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29.5 54 10c3-1.3 5.2 1.1 3.8 4.4L42.5 54c-1.1 2.8-4.1 3.1-5.8.7L26.4 40l-12.7-4.8C9.6 34.2 5.2 31 8 29.5Zm20.8 8.1 16.7-17.2-22.8 14.8 6.1 2.4Z" fill="currentColor"/></svg></div>
+  <h1 id="authTitle">Вход в NEXUS</h1><p id="authCaption">Введите электронную почту и пароль, чтобы войти.</p>
+  <label class="auth-label" for="email">Электронная почта</label><input id="email" type="email" placeholder="name@example.com" required autocomplete="email">
+  <label class="auth-label" for="password">Пароль</label><input id="password" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password">
+  <input id="displayName" class="hidden" placeholder="Как тебя зовут?" maxlength="32" autocomplete="nickname">
+  <button class="primary" id="authSubmit">ПРОДОЛЖИТЬ</button>
+  <button type="button" class="switch" id="authSwitch">Нет аккаунта? Зарегистрироваться</button>
+  <div class="notice" id="authNotice"></div>
+ </form>
+</div>
 <div class="app" id="app"><aside class="sidebar"><div class="brand"><span class="brand-title">NEXUS</span><div class="brand-actions"><button class="header-action" id="menuButton" aria-label="Дополнительные действия">⋮</button><button class="new-chat" id="newChat" title="Новое сообщение">✎</button></div></div><div class="overflow-menu hidden" id="overflowMenu"><button id="menuNewGroup">＋ Новая группа</button><button id="menuTheme">☾ Сменить тему</button><button id="menuLogout">↪ Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>▤</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
 <main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div class="chat-heading"><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">в сети</span><span class="typing" id="typingStatus"></span></div></div><div class="chat-actions"><button type="button" id="chatSearchButton" title="Поиск в чате">⌕</button><button type="button" id="chatMoreButton" title="Действия">⋮</button></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><button type="button" id="voiceButton" title="Записать голосовое">🎙</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
 <div class="modal hidden" id="newChatModal"><div class="modal-card"><div class="modal-head"><strong>Новый чат</strong><button id="startGroup" type="button" style="margin-left:auto;margin-right:12px;background:#24384b;color:#8ec5ff;border:0;border-radius:9px;padding:8px">Создать группу</button><button id="closeNewChat" aria-label="Закрыть">×</button></div><input id="userSearch" placeholder="Найти пользователя…"><div id="userResults"><div class="empty">Загрузка пользователей…</div></div></div></div>
@@ -162,8 +209,8 @@ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YO
 const $=id=>document.getElementById(id);
 let client=null,user=null,registerMode=false,channel=null,messages=[],currentConversation=null,currentGroupId=null,currentChatTitle="Общая комната",allProfiles=[],reactionMap={},typingTimer=null,typingClearTimer=null;
 function notice(t){$("authNotice").textContent=t}
-function setMode(reg){registerMode=reg;$("displayName").classList.toggle("hidden",!reg);$("authSubmit").textContent=reg?"Создать аккаунт":"Войти";$("authCaption").textContent=reg?"Создай аккаунт NEXUS.":"Войди в NEXUS, чтобы продолжить.";$("authSwitch").textContent=reg?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться";notice("")}
-$("authSwitch").onclick=()=>setMode(!registerMode);
+function setMode(reg){registerMode=reg;$("displayName").classList.toggle("hidden",!reg);$("authTitle").textContent=reg?"Регистрация в NEXUS":"Вход в NEXUS";$("authSubmit").textContent=reg?"СОЗДАТЬ АККАУНТ":"ПРОДОЛЖИТЬ";$("authCaption").textContent=reg?"Создайте аккаунт, чтобы начать общаться.":"Введите электронную почту и пароль, чтобы войти."; $("password").autocomplete=reg?"new-password":"current-password";$("authSwitch").textContent=reg?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться";notice("")}
+$("authSwitch").onclick=()=>setMode(!registerMode);\n$("startMessaging").onclick=()=>{$("authWelcome").classList.add("hidden");$("authForm").classList.remove("hidden");$("email").focus()};
 function fmt(v){return new Date(v).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}\nfunction dayLabel(v){const d=new Date(v),n=new Date(),y=new Date();y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return "Сегодня";if(d.toDateString()===y.toDateString())return "Вчера";return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:d.getFullYear()===n.getFullYear()?undefined:"numeric"})}
 function bubble(m){const mine=m.user_id===user.id;const b=document.createElement("div");b.className="bubble"+(mine?" mine":"")+(m.deleted_at?" deleted":"");if(!mine){const s=document.createElement("div");s.className="sender";s.textContent=m.display_name||"Пользователь";b.append(s)}const body=document.createElement("div");body.textContent=m.deleted_at?"Сообщение удалено":(m.content||"");b.append(body);if(m.attachment_path&&!m.deleted_at){const preview=document.createElement("div");preview.className="attachment-preview";preview.textContent="Загружаем вложение…";preview.style.marginTop="7px";b.append(preview);client.storage.from("nexus-files").createSignedUrl(m.attachment_path,300).then(({data,error})=>{if(error){preview.textContent="Не удалось открыть файл";return}preview.textContent="";const url=data.signedUrl;const mime=m.attachment_mime||"";if(mime.startsWith("image/")){const img=document.createElement("img");img.src=url;img.alt=m.attachment_name||"Изображение";img.loading="lazy";img.style.cssText="display:block;max-width:min(100%,360px);max-height:360px;border-radius:9px;object-fit:contain";preview.append(img)}else if(mime.startsWith("audio/")){const audio=document.createElement("audio");audio.controls=true;audio.preload="metadata";audio.src=url;audio.style.cssText="display:block;width:min(100%,320px)";preview.append(audio)}else if(mime.startsWith("video/")){const video=document.createElement("video");video.controls=true;video.preload="metadata";video.src=url;video.style.cssText="display:block;max-width:min(100%,360px);max-height:360px;border-radius:9px";preview.append(video)}else{const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="📎 "+(m.attachment_name||"Скачать файл");link.style.color="#8ec5ff";preview.append(link)}})}const stamp=document.createElement("span");stamp.className="stamp";stamp.textContent=fmt(m.created_at);if(mine&&!m.deleted_at){const ticks=document.createElement("span");ticks.className="read-ticks";ticks.textContent="✓✓";ticks.title="Отправлено";stamp.append(ticks)}if(m.edited_at&&!m.deleted_at){const ed=document.createElement("span");ed.className="edited";ed.textContent="изменено";stamp.append(ed)}b.append(stamp);const tools=document.createElement("div");tools.className="bubble-tools";const reactions=reactionMap[m.id]||[];const counts={};reactions.forEach(r=>counts[r.emoji]=(counts[r.emoji]||0)+1);["👍","❤️","😂","🔥"].forEach(emoji=>{const btn=document.createElement("button");btn.textContent=emoji+(counts[emoji]?" "+counts[emoji]:"");btn.title="Поставить реакцию";btn.onclick=()=>toggleReaction(m.id,emoji);tools.append(btn)});if(mine&&!m.deleted_at){const edit=document.createElement("button");edit.textContent="Изменить";edit.onclick=()=>editMessage(m);const del=document.createElement("button");del.textContent="Удалить";del.onclick=()=>deleteMessage(m);tools.append(edit,del)}b.append(tools);$("messages").append(b)}
 function render(list=messages){$("messages").innerHTML="";if(!list.length){$("messages").innerHTML='<div class="empty">Пока сообщений нет. Напиши первым 👋</div>';return}let lastDay="";list.forEach(m=>{const d=dayLabel(m.created_at);if(d!==lastDay){const sep=document.createElement("div");sep.className="day-separator";sep.textContent=d;$("messages").append(sep);lastDay=d}bubble(m)});$("messages").scrollTop=$("messages").scrollHeight}
