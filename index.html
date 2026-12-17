@@ -12,10 +12,64 @@
 .bottom-nav{display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e8edf1;background:#fff}.bottom-nav button{flex:1;min-width:0;border:0;border-radius:12px;background:transparent;color:#84919d;padding:8px 3px;font-size:11px;cursor:pointer}.bottom-nav button span{display:block;font-size:19px;margin-bottom:3px}.bottom-nav button.active{color:#248bd2;background:#eaf5fc}.view-panel{flex:1;overflow:auto;padding:16px;background:#fff}.view-panel h3{margin:8px 0 14px}.setting-row{padding:15px 12px;border-bottom:1px solid #263442;color:#e8eef5}.setting-row small{display:block;color:#91a0af;margin-top:4px}.modal{position:fixed;inset:0;z-index:8;background:#0009;display:grid;place-items:center;padding:18px}.modal-card{width:min(440px,100%);max-height:80vh;overflow:auto;background:#17212b;border:1px solid #304253;border-radius:16px;padding:18px;box-shadow:0 18px 60px #0008}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head button{border:0;background:none;color:white;font-size:24px;cursor:pointer}.modal-card input{width:100%;padding:12px;border:0;border-radius:10px;background:#242f3d;color:white;margin-bottom:10px;outline:none}.user-result{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;border-bottom:1px solid #263442;background:transparent;color:white;text-align:left;cursor:pointer}.user-result:hover{background:#202b36}.auth-screen{position:fixed;inset:0;z-index:5;background:#08111bf2;display:grid;place-items:center;padding:20px}.auth-card{width:min(420px,100%);background:#17212b;border:1px solid #304253;border-radius:18px;padding:28px;box-shadow:0 20px 80px #0008}.auth-card h1{margin:0 0 8px;color:#55a7f5;letter-spacing:3px}.auth-card p{color:var(--muted);line-height:1.5}.auth-card input{width:100%;margin:7px 0;border-radius:10px}.auth-card .primary{width:100%;padding:13px;margin-top:12px}.switch{border:0;background:none;color:#69b2ff;cursor:pointer;padding:12px 0}.notice{font-size:12px;color:#ffb6a8;min-height:18px}.hidden{display:none!important}.day-separator{align-self:center;margin:10px auto 5px;padding:4px 11px;border-radius:12px;background:#0002;color:#fff;font-size:11px;box-shadow:0 1px 2px #0002}.bubble{animation:msgIn .16s ease-out}.bubble:after{content:"";position:absolute;bottom:0;width:9px;height:10px;background:inherit}.bubble:not(.mine):after{left:-4px;clip-path:polygon(100% 0,100% 100%,0 100%)}.bubble.mine:after{right:-4px;clip-path:polygon(0 0,100% 100%,0 100%)}@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.read-ticks{color:#3390ec;font-size:12px;margin-left:4px}.unread-badge{min-width:20px;height:20px;border-radius:12px;background:#2aabee;color:#fff;display:inline-grid;place-items:center;padding:0 6px;font-size:11px;font-weight:700}.chat-top .time{margin-left:auto}.chat.active .unread-badge{background:#fff;color:#2aabee}
 body.dark{--bg:#0e1621;--panel:#17212b;--side:#17212b;--line:#202b36;--text:#f5f7fa;--muted:#8b9bab;--accent:#2aabee;color-scheme:dark;background:#0e1621}body.dark .app,body.dark .sidebar,body.dark .topbar,body.dark .composer,body.dark .bottom-nav,body.dark .view-panel{background:#17212b;color:#f5f7fa}body.dark .main,body.dark .messages{background-color:#0e1621}body.dark .messages{background-image:radial-gradient(#263b4b .7px,transparent .7px)}body.dark .bubble:not(.mine){background:#182533;color:#f5f7fa}body.dark .bubble.mine{background:#2b5278;color:#fff}body.dark .search,body.dark .composer input{background-color:#242f3d;color:#fff}body.dark .chat{border-bottom-color:#202b36;color:#f5f7fa}body.dark .chat:hover{background:#202b36}body.dark .chat.active{background:#2b5278}body.dark .chat.active .time,body.dark .chat.active .preview{color:#d2e5f6}body.dark .bottom-nav button.active{background:#22364a;color:#58aaf5}body.dark .setting-row{color:#e8eef5;border-color:#263442}body.dark .empty{background:#17212b;color:#aab7c4}body.dark .topbar,body.dark .composer{border-color:#263442}body.dark .status{color:#91a0af}body.dark .theme-toggle{color:#f5f7fa}@media(min-width:1100px){.app{grid-template-columns:390px minmax(0,1fr)}}
 @media(max-width:700px){.app{grid-template-columns:1fr;max-width:none}.sidebar{display:flex}.main{display:none}.app.open-chat .sidebar{display:none}.app.open-chat .main{display:flex}.mobile-back{display:block}.topbar{padding:0 12px;height:58px}.messages{padding:16px 12px}.bubble{max-width:88%}.composer{padding:9px 10px calc(9px + env(safe-area-inset-bottom))}.brand{height:56px}.account{padding-top:6px;padding-bottom:8px}}
+
+/* Telegram-inspired Android refresh */
+.brand{height:58px;padding:0 16px;justify-content:flex-start;gap:15px}
+.menu-button{border:0;background:transparent;color:#707d89;font-size:22px;padding:5px 2px;cursor:pointer}
+.brand-title{font-size:20px;font-weight:650;letter-spacing:-.35px}
+.theme-toggle{margin-left:auto}
+.new-chat{width:40px;height:40px;font-size:20px;box-shadow:none}
+.search{height:42px;margin:7px 12px 9px;width:calc(100% - 24px);border-radius:24px;padding:0 18px 0 42px;background-color:#f1f3f5;background-image:radial-gradient(circle at 18px 50%,transparent 5px,#8794a1 5.5px,#8794a1 6.5px,transparent 7px)}
+.folder-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+.folder-tabs::-webkit-scrollbar{display:none}
+.folder-tabs button{flex:none;border:0;border-radius:18px;background:#f1f3f5;color:#697783;padding:7px 15px;font-size:13px;font-weight:600}
+.folder-tabs button.selected{background:#e4f2fc;color:#248bd2}
+.chat{min-height:76px;padding:10px 14px;gap:12px;border-bottom:0}
+.avatar{width:54px;height:54px;font-size:19px}
+.chat-name{font-size:15px;font-weight:650}
+.preview{font-size:13px;color:#8996a3;margin-top:4px}
+.time{font-size:11px}
+.chat.active{background:#eaf4fb}
+.bottom-nav{height:66px;align-items:center;gap:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom));}
+.bottom-nav button{height:54px;border-radius:16px;font-size:11px;font-weight:550}
+.bottom-nav button span{font-size:21px;margin-bottom:2px}
+.main{background:#dce4e9}
+.topbar{height:62px;padding:0 16px;box-shadow:0 1px 2px #0000000d}
+.topbar .avatar{width:42px;height:42px}
+.messages{background-color:#dfe7ec;background-image:radial-gradient(#cbd5dc .65px,transparent .65px);background-size:20px 20px}
+.composer{padding:9px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.composer input{background:#f1f3f5;border-radius:22px}
+.composer button{flex:none}
+.modal-card,.auth-card{background:#fff;color:#17212b;border:1px solid #e8edf1}
+.modal-card input{background:#f1f3f5;color:#17212b}
+.modal-head button{color:#52616e}
+.user-result{color:#17212b;border-bottom-color:#edf0f2}
+.user-result:hover{background:#f4f7f9}
+.setting-row{color:#17212b;border-bottom-color:#e8edf1}
+.setting-row small{color:#8996a3}
+@media(max-width:700px){
+ .brand{height:57px;padding:0 16px}
+ .sidebar{border-right:0}
+ .chats{padding-bottom:2px}
+ .chat{min-height:77px;padding:10px 14px}
+ .main{background:#dfe7ec}
+ .messages{padding:14px 10px}
+ .bubble{max-width:86%;font-size:15px;padding:8px 11px}
+ .mobile-back{color:#657786}
+ .bottom-nav{height:67px}
+}
+body.dark .folder-tabs button{background:#242f3d;color:#aab7c4}
+body.dark .folder-tabs button.selected{background:#244767;color:#73baff}
+body.dark .menu-button{color:#aab7c4}
+body.dark .modal-card,body.dark .auth-card{background:#17212b;color:#f5f7fa}
+body.dark .modal-card input{background:#242f3d;color:#fff}
+body.dark .modal-head button{color:#fff}
+body.dark .user-result{color:#f5f7fa;border-bottom-color:#263442}
+body.dark .setting-row{color:#e8eef5}
 </style></head>
 <body>
 <div class="auth-screen" id="authScreen"><form class="auth-card" id="authForm"><h1>NEXUS</h1><p id="authCaption">Войди или создай аккаунт, чтобы общаться.</p><input id="email" type="email" placeholder="Электронная почта" required autocomplete="email"><input id="password" type="password" placeholder="Пароль (минимум 6 символов)" required minlength="6" autocomplete="current-password"><input id="displayName" class="hidden" placeholder="Как тебя зовут?" maxlength="32" autocomplete="nickname"><button class="primary" id="authSubmit">Войти</button><button type="button" class="switch" id="authSwitch">Нет аккаунта? Зарегистрироваться</button><div class="notice" id="authNotice"></div><p style="font-size:11px">Сначала настрой Supabase по инструкции в README.</p></form></div>
-<div class="app" id="app"><aside class="sidebar"><div class="brand"><span>NEXUS</span><button class="theme-toggle" id="themeToggle" title="Сменить тему">☾</button><button class="new-chat" id="newChat" title="Новый чат">+</button></div><div class="account"><span id="accountName">Не авторизован</span><button class="logout" id="logout">Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>☰</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
+<div class="app" id="app"><aside class="sidebar"><div class="brand"><button class="menu-button" id="menuButton" aria-label="Меню">☰</button><span class="brand-title">NEXUS</span><button class="theme-toggle" id="themeToggle" title="Сменить тему">☾</button><button class="new-chat" id="newChat" title="Новый чат">✎</button></div><div class="account"><span id="accountName">Не авторизован</span><button class="logout" id="logout">Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="folder-tabs" id="folderTabs"><button class="selected">Все</button><button>Личные</button><button>Группы</button><button>Каналы</button></div><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>▤</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
 <main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">Сообщения в реальном времени</span><span class="typing" id="typingStatus"></span></div></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><button type="button" id="voiceButton" title="Записать голосовое">🎙</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
 <div class="modal hidden" id="newChatModal"><div class="modal-card"><div class="modal-head"><strong>Новый чат</strong><button id="startGroup" type="button" style="margin-left:auto;margin-right:12px;background:#24384b;color:#8ec5ff;border:0;border-radius:9px;padding:8px">Создать группу</button><button id="closeNewChat" aria-label="Закрыть">×</button></div><input id="userSearch" placeholder="Найти пользователя…"><div id="userResults"><div class="empty">Загрузка пользователей…</div></div></div></div>
 <div class="modal hidden" id="groupModal"><div class="modal-card"><div class="modal-head"><strong>Новая группа</strong><button id="closeGroup" aria-label="Закрыть">×</button></div><input id="groupTitle" maxlength="80" placeholder="Название группы"><input id="groupDescription" maxlength="250" placeholder="Описание (необязательно)"><div id="groupUsers"></div><button class="primary" id="createGroup" style="width:100%;margin-top:12px">Создать группу</button><div class="notice" id="groupNotice"></div></div></div>
