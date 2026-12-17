@@ -16,7 +16,7 @@
 <body>
 <div class="auth-screen" id="authScreen"><form class="auth-card" id="authForm"><h1>NEXUS</h1><p id="authCaption">Войди или создай аккаунт, чтобы общаться.</p><input id="email" type="email" placeholder="Электронная почта" required autocomplete="email"><input id="password" type="password" placeholder="Пароль (минимум 6 символов)" required minlength="6" autocomplete="current-password"><input id="displayName" class="hidden" placeholder="Как тебя зовут?" maxlength="32" autocomplete="nickname"><button class="primary" id="authSubmit">Войти</button><button type="button" class="switch" id="authSwitch">Нет аккаунта? Зарегистрироваться</button><div class="notice" id="authNotice"></div><p style="font-size:11px">Сначала настрой Supabase по инструкции в README.</p></form></div>
 <div class="app" id="app"><aside class="sidebar"><div class="brand"><span>NEXUS</span><button class="new-chat" id="newChat" title="Новый чат">+</button></div><div class="account"><span id="accountName">Не авторизован</span><button class="logout" id="logout">Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>☰</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
-<main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">Сообщения в реальном времени</span><span class="typing" id="typingStatus"></span></div></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
+<main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">Сообщения в реальном времени</span><span class="typing" id="typingStatus"></span></div></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><button type="button" id="voiceButton" title="Записать голосовое">🎙</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
 <div class="modal hidden" id="newChatModal"><div class="modal-card"><div class="modal-head"><strong>Новый чат</strong><button id="startGroup" type="button" style="margin-left:auto;margin-right:12px;background:#24384b;color:#8ec5ff;border:0;border-radius:9px;padding:8px">Создать группу</button><button id="closeNewChat" aria-label="Закрыть">×</button></div><input id="userSearch" placeholder="Найти пользователя…"><div id="userResults"><div class="empty">Загрузка пользователей…</div></div></div></div>
 <div class="modal hidden" id="groupModal"><div class="modal-card"><div class="modal-head"><strong>Новая группа</strong><button id="closeGroup" aria-label="Закрыть">×</button></div><input id="groupTitle" maxlength="80" placeholder="Название группы"><input id="groupDescription" maxlength="250" placeholder="Описание (необязательно)"><div id="groupUsers"></div><button class="primary" id="createGroup" style="width:100%;margin-top:12px">Создать группу</button><div class="notice" id="groupNotice"></div></div></div>
 <script>
@@ -103,17 +103,31 @@ $("createGroup").onclick=async()=>{
  }catch(e){$("groupNotice").textContent=e.message||"Ошибка создания группы"}finally{btn.disabled=false}
 };
 $("attachButton").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=async()=>{
- const file=$("fileInput").files[0];if(!file)return;
- if(file.size>50*1024*1024){alert("Максимальный размер файла — 50 МБ");$("fileInput").value="";return}
+async function uploadAndSend(file){
+ if(file.size>50*1024*1024)throw new Error("Максимальный размер файла — 50 МБ");
  const pathRoot=currentGroupId||currentConversation||"public";const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);const path=pathRoot+"/"+crypto.randomUUID()+"-"+safe;
- $("roomStatus").textContent="Загружаем файл…";$("attachButton").disabled=true;
+ const up=await client.storage.from("nexus-files").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(up.error)throw up.error;
+ const ins=await client.from("messages").insert({user_id:user.id,display_name:user.user_metadata?.display_name||user.email.split("@")[0],content:"",conversation_id:currentConversation,group_id:currentGroupId,attachment_path:path,attachment_name:file.name,attachment_mime:file.type,attachment_size:file.size});
+ if(ins.error){await client.storage.from("nexus-files").remove([path]);throw ins.error}
+}
+$("fileInput").onchange=async()=>{const file=$("fileInput").files[0];if(!file)return;$("roomStatus").textContent="Загружаем файл…";$("attachButton").disabled=true;try{await uploadAndSend(file);$("roomStatus").textContent="Файл отправлен"}catch(e){$("roomStatus").textContent="Ошибка файла: "+e.message}finally{$("attachButton").disabled=false;$("fileInput").value=""}};
+let mediaRecorder=null,voiceStream=null,voiceChunks=[];
+$("voiceButton").onclick=async()=>{
+ const btn=$("voiceButton");
+ if(mediaRecorder&&mediaRecorder.state==="recording"){mediaRecorder.stop();btn.textContent="🎙";btn.title="Записать голосовое";return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$("roomStatus").textContent="Запись голоса не поддерживается этим браузером";return}
  try{
-  const up=await client.storage.from("nexus-files").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(up.error)throw up.error;
-  const ins=await client.from("messages").insert({user_id:user.id,display_name:user.user_metadata?.display_name||user.email.split("@")[0],content:"",conversation_id:currentConversation,group_id:currentGroupId,attachment_path:path,attachment_name:file.name,attachment_mime:file.type,attachment_size:file.size});
-  if(ins.error){await client.storage.from("nexus-files").remove([path]);throw ins.error}
-  $("roomStatus").textContent="Файл отправлен";
- }catch(e){$("roomStatus").textContent="Ошибка файла: "+e.message}finally{$("attachButton").disabled=false;$("fileInput").value=""}
+  voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];
+  const mime=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":(MediaRecorder.isTypeSupported("audio/ogg")?"audio/ogg":"");
+  mediaRecorder=new MediaRecorder(voiceStream,mime?{mimeType:mime}:undefined);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data)};
+  mediaRecorder.onstop=async()=>{
+   voiceStream.getTracks().forEach(t=>t.stop());const blob=new Blob(voiceChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+   const ext=blob.type.includes("ogg")?"ogg":(blob.type.includes("mp4")?"m4a":"webm");
+   try{await uploadAndSend(new File([blob],"Голосовое сообщение."+ext,{type:blob.type}));$("roomStatus").textContent="Голосовое отправлено"}catch(e){$("roomStatus").textContent="Ошибка голосового: "+e.message}
+  };
+  mediaRecorder.start();btn.textContent="■";btn.title="Остановить запись";$("roomStatus").textContent="Идёт запись голосового…";
+ }catch(e){$("roomStatus").textContent="Нет доступа к микрофону: "+e.message;if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop())}
 };
 
 async function enter(sessionUser){user=sessionUser;showTab("chats");$("authScreen").classList.add("hidden");$("accountName").textContent=sessionUser.user_metadata?.display_name||sessionUser.email;$("app").classList.add("open-chat");await loadConversations();await openRoom()}
