@@ -166,3 +166,85 @@ begin
     alter publication supabase_realtime add table public.message_reactions;
   end if;
 end $$;
+
+
+-- Groups, memberships, and secure chat attachments.
+create table if not exists public.groups (
+ id uuid primary key default gen_random_uuid(),
+ title text not null check (char_length(title) between 1 and 80),
+ description text not null default '',
+ created_by uuid not null references auth.users(id) on delete cascade,
+ avatar_url text,
+ created_at timestamptz not null default now()
+);
+create table if not exists public.group_members (
+ group_id uuid not null references public.groups(id) on delete cascade,
+ user_id uuid not null references auth.users(id) on delete cascade,
+ role text not null default 'member' check (role in ('owner','admin','member')),
+ joined_at timestamptz not null default now(),
+ primary key(group_id,user_id)
+);
+create index if not exists group_members_user_idx on public.group_members(user_id);
+create index if not exists group_members_group_idx on public.group_members(group_id);
+alter table public.messages
+ add column if not exists group_id uuid references public.groups(id) on delete cascade,
+ add column if not exists attachment_path text,
+ add column if not exists attachment_name text,
+ add column if not exists attachment_mime text,
+ add column if not exists attachment_size bigint;
+alter table public.messages drop constraint if exists messages_content_check;
+alter table public.messages add constraint messages_content_check
+ check (char_length(content)<=4000 and (char_length(content)>=1 or attachment_path is not null));
+create index if not exists messages_group_created_idx on public.messages(group_id,created_at);
+alter table public.groups enable row level security;
+alter table public.group_members enable row level security;
+create or replace function private.is_nexus_group_member(p_group_id uuid)
+returns boolean language sql stable security definer set search_path=''
+as $$ select (select auth.uid()) is not null and exists(select 1 from public.group_members gm where gm.group_id=p_group_id and gm.user_id=(select auth.uid())); $$;
+revoke all on function private.is_nexus_group_member(uuid) from public,anon;
+grant execute on function private.is_nexus_group_member(uuid) to authenticated;
+drop policy if exists "Group members can view groups" on public.groups;
+create policy "Group members can view groups" on public.groups for select to authenticated using (created_by=(select auth.uid()) or private.is_nexus_group_member(id));
+drop policy if exists "Users can create groups" on public.groups;
+create policy "Users can create groups" on public.groups for insert to authenticated with check (created_by=(select auth.uid()));
+drop policy if exists "Group owners can update groups" on public.groups;
+create policy "Group owners can update groups" on public.groups for update to authenticated using (created_by=(select auth.uid())) with check (created_by=(select auth.uid()));
+drop policy if exists "Members can view group membership" on public.group_members;
+create policy "Members can view group membership" on public.group_members for select to authenticated using (private.is_nexus_group_member(group_id) or exists(select 1 from public.groups g where g.id=group_members.group_id and g.created_by=(select auth.uid())));
+drop policy if exists "Group creators can add members" on public.group_members;
+create policy "Group creators can add members" on public.group_members for insert to authenticated with check (exists(select 1 from public.groups g where g.id=group_members.group_id and g.created_by=(select auth.uid())));
+drop policy if exists "Users can leave groups or owners can remove members" on public.group_members;
+create policy "Users can leave groups or owners can remove members" on public.group_members for delete to authenticated using (user_id=(select auth.uid()) or exists(select 1 from public.groups g where g.id=group_members.group_id and g.created_by=(select auth.uid())));
+drop policy if exists "Participants can read room or private messages" on public.messages;
+create policy "Participants can read room or private messages" on public.messages for select to authenticated using (
+ (conversation_id is null and group_id is null)
+ or (conversation_id is not null and group_id is null and exists(select 1 from public.conversations c where c.id=messages.conversation_id and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id))
+ or (group_id is not null and conversation_id is null and private.is_nexus_group_member(group_id))
+);
+drop policy if exists "Users can send room or private messages as themselves" on public.messages;
+create policy "Users can send room or private messages as themselves" on public.messages for insert to authenticated with check (
+ user_id=(select auth.uid()) and not (conversation_id is not null and group_id is not null) and (
+  (conversation_id is null and group_id is null)
+  or (conversation_id is not null and exists(select 1 from public.conversations c where c.id=messages.conversation_id and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id)))
+  or (group_id is not null and private.is_nexus_group_member(group_id))
+ )
+);
+grant select,insert,update on public.groups to authenticated;
+grant select,insert,delete on public.group_members to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('nexus-files','nexus-files',false,52428800,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','audio/webm','audio/ogg','audio/mp4','application/pdf','text/plain','application/zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
+on conflict(id) do update set public=false,file_size_limit=52428800;
+create policy "NEXUS members can upload attachments" on storage.objects for insert to authenticated with check (
+ bucket_id='nexus-files' and owner_id=(select auth.uid())::text and (
+  (storage.foldername(name))[1]='public'
+  or exists(select 1 from public.conversations c where c.id::text=(storage.foldername(name))[1] and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id))
+  or case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then private.is_nexus_group_member(((storage.foldername(name))[1])::uuid) else false end
+ )
+);
+create policy "NEXUS members can read attachments" on storage.objects for select to authenticated using (
+ bucket_id='nexus-files' and (
+  (storage.foldername(name))[1]='public'
+  or exists(select 1 from public.conversations c where c.id::text=(storage.foldername(name))[1] and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id))
+  or case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then private.is_nexus_group_member(((storage.foldername(name))[1])::uuid) else false end
+ )
+);
