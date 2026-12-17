@@ -17,8 +17,8 @@
 <div class="app" id="app"><aside class="sidebar"><div class="brand">✦ NEXUS</div><div class="account"><span id="accountName">Не авторизован</span><button class="logout" id="logout">Выйти</button></div><input class="search" id="search" placeholder="Поиск по сообщениям" aria-label="Поиск"><div class="chats" id="chats"><div class="empty">Общая комната</div></div></aside>
 <main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div><div class="chat-name">Общая комната</div><div class="status" id="roomStatus">Сообщения в реальном времени</div></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
 <script>
-const SUPABASE_URL="YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL="https://hvwgkbtladubsnezcmeg.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_SRGPUjCuFRJ21ZQWlL16ig_7IeYCtil";
 const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 const $=id=>document.getElementById(id);let client=null,user=null,registerMode=false,channel=null,messages=[];
 function notice(t){$("authNotice").textContent=t}
