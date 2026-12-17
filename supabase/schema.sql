@@ -218,7 +218,7 @@ create policy "Users can leave groups or owners can remove members" on public.gr
 drop policy if exists "Participants can read room or private messages" on public.messages;
 create policy "Participants can read room or private messages" on public.messages for select to authenticated using (
  (conversation_id is null and group_id is null)
- or (conversation_id is not null and group_id is null and exists(select 1 from public.conversations c where c.id=messages.conversation_id and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id))
+ or (conversation_id is not null and group_id is null and exists(select 1 from public.conversations c where c.id=messages.conversation_id and ((select auth.uid())=c.user1_id or (select auth.uid())=c.user2_id)))
  or (group_id is not null and conversation_id is null and private.is_nexus_group_member(group_id))
 );
 drop policy if exists "Users can send room or private messages as themselves" on public.messages;
@@ -234,6 +234,7 @@ grant select,insert,delete on public.group_members to authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('nexus-files','nexus-files',false,52428800,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','audio/webm','audio/ogg','audio/mp4','application/pdf','text/plain','application/zip','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
 on conflict(id) do update set public=false,file_size_limit=52428800;
+drop policy if exists "NEXUS members can upload attachments" on storage.objects;
 create policy "NEXUS members can upload attachments" on storage.objects for insert to authenticated with check (
  bucket_id='nexus-files' and owner_id=(select auth.uid())::text and (
   (storage.foldername(name))[1]='public'
@@ -241,6 +242,7 @@ create policy "NEXUS members can upload attachments" on storage.objects for inse
   or case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then private.is_nexus_group_member(((storage.foldername(name))[1])::uuid) else false end
  )
 );
+drop policy if exists "NEXUS members can read attachments" on storage.objects;
 create policy "NEXUS members can read attachments" on storage.objects for select to authenticated using (
  bucket_id='nexus-files' and (
   (storage.foldername(name))[1]='public'
