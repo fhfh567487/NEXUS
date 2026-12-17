@@ -1,42 +1,42 @@
 # NEXUS Messenger
 
-Telegram-inspired messenger prototype with email registration, login, a shared realtime chat, and message history.
+Telegram-inspired messenger prototype with email registration, a shared public room, and private one-to-one chats.
 
-## 1. Create a Supabase project
+## Backend
 
-Create a free project at https://supabase.com/dashboard.
+The project uses Supabase Auth, Postgres, Row Level Security, and Realtime.
 
-## 2. Create the messages table
+The current Supabase project is already connected in `index.html`. The frontend uses only the public publishable key; never put a `service_role` or secret key in browser code.
 
-Open **SQL Editor** in Supabase and run the complete script from [supabase/schema.sql](supabase/schema.sql).
+## Database setup
 
-This enables Row Level Security: only signed-in users can read messages, and users can insert messages only under their own account ID.
+The complete database setup is in [supabase/schema.sql](supabase/schema.sql).
 
-## 3. Connect the frontend
+It creates:
+- User profiles, automatically created when a user registers
+- Private one-to-one conversations
+- Messages linked either to the public room or to a private conversation
+- Row Level Security policies so private messages are visible only to conversation participants
+- Realtime updates for new messages
 
-In Supabase open **Project Settings → API** (or **Data API**) and copy:
-- Project URL
-- Publishable key (or legacy anon public key)
+The schema has already been applied to the connected Supabase project.
 
-Open `index.html`. Replace:
-- `YOUR_SUPABASE_URL`
-- `YOUR_SUPABASE_ANON_KEY`
+## Publish
 
-These are public client credentials. **Never put a service_role/secret key in frontend code.**
+GitHub Pages is enabled for this repository:
+**Settings → Pages → Deploy from a branch → main → /(root)**.
 
-## 4. Publish
+The app is available at https://fhfh567487.github.io/NEXUS/.
 
-Enable GitHub Pages for this repository:
-**Settings → Pages → Deploy from a branch → main → /(root) → Save**.
-
-The app will be available at `https://fhfh567487.github.io/NEXUS/` after Pages finishes deploying.
-
-## Current scope
+## Current features
 
 - Email sign-up and sign-in
-- One shared public room
-- Persistent messages in Supabase
-- Realtime updates
-- Search in messages
+- Public shared room
+- Search for registered users and start a private chat
+- Persistent private and public messages
+- Realtime message updates
+- Search in the currently open conversation
 
-This is an early prototype, not a full Telegram replacement. Add private chats, contacts, file uploads, password recovery, moderation, and stronger profile controls before production use.
+## Next steps
+
+Contacts, avatars, group chats, file uploads, password recovery, moderation, and stronger profile controls are not implemented yet. This is an early prototype, not a full Telegram replacement.
