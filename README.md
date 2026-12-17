@@ -34,6 +34,9 @@ The app is available at https://fhfh567487.github.io/NEXUS/.
 - Public shared room
 - Search for registered users and start a private chat
 - Persistent private and public messages
+- Group chats with member-based access control
+- Secure file attachments (private Storage bucket, up to 50 MB)
+- Voice message recording in supported browsers
 - Realtime message updates and typing indicator
 - Edit and soft-delete your own messages
 - Emoji reactions (👍 ❤️ 😂 🔥)
@@ -41,4 +44,4 @@ The app is available at https://fhfh567487.github.io/NEXUS/.
 
 ## Next steps
 
-Contacts, profile photos, group chats, file uploads, read receipts, voice/video calls, password recovery, moderation, and stronger profile controls are not implemented yet. This is an early prototype, not a full Telegram replacement.
+Read receipts, voice/video calls, stories, channels, polls, bots, password recovery, moderation, and advanced profile controls are not implemented yet. Voice notes and file attachments are available in supported browsers. This is an early prototype, not a full Telegram replacement.
