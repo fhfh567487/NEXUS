@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS — Messenger</title>
+<style>
+:root{color-scheme:dark;--bg:#17212b;--panel:#17212b;--side:#0e1621;--line:#263442;--text:#f5f7fa;--muted:#8b9bab;--blue:#2b5278;--accent:#3390ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;height:100vh;overflow:hidden}
+.app{height:100vh;display:grid;grid-template-columns:340px 1fr}.sidebar{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.brand{padding:18px 20px;font-size:22px;font-weight:700;letter-spacing:2px;color:#55a7f5}.search{margin:0 14px 14px;padding:12px 14px;border:0;border-radius:22px;background:#242f3d;color:white;outline:none}
+.chats{overflow:auto}.chat{display:flex;gap:12px;padding:13px 16px;cursor:pointer;border-bottom:1px solid #1c2936}.chat:hover,.chat.active{background:#202b36}.avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3390ec,#7357c8);font-weight:bold;font-size:18px}.chat-info{min-width:0;flex:1}.chat-top{display:flex;justify-content:space-between;gap:8px}.chat-name{font-weight:600}.time,.preview{color:var(--muted);font-size:12px}.preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}
+.main{display:flex;flex-direction:column;min-width:0;background:#0e1822}.topbar{height:64px;padding:0 22px;display:flex;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line)}.topbar .avatar{width:40px;height:40px}.status{font-size:12px;color:var(--muted);margin-top:4px}.messages{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(ellipse at center,#1a2b39 0%,#0e1822 75%)}.bubble{max-width:min(70%,560px);padding:10px 13px;border-radius:14px;background:#182533;line-height:1.45;align-self:flex-start;box-shadow:0 1px 1px #0003}.bubble.mine{align-self:flex-end;background:#2b5278}.stamp{display:block;text-align:right;color:#b4c9d8;font-size:10px;margin-top:5px}.composer{padding:14px 18px;display:flex;gap:10px;background:var(--panel)}.composer input{flex:1;min-width:0;border:0;border-radius:22px;background:#242f3d;color:white;padding:13px 17px;outline:none}.composer button{border:0;border-radius:50%;width:46px;height:46px;background:var(--accent);color:white;font-size:20px;cursor:pointer}.empty{margin:auto;text-align:center;color:var(--muted)}.mobile-back{display:none;background:none;border:0;color:white;font-size:22px}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:flex}.main{display:none}.app.open-chat .sidebar{display:none}.app.open-chat .main{display:flex}.mobile-back{display:block}.bubble{max-width:86%}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="sidebar"><div class="brand">✦ NEXUS</div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск чатов"><div class="chats" id="chats"></div></aside>
+<main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar" id="headAvatar">N</div><div><div class="chat-name" id="headName">NEXUS</div><div class="status">был(а) недавно</div></div></header><section class="messages" id="messages"><div class="empty">Выбери чат, чтобы начать общение</div></section><form class="composer" id="form"><input id="messageInput" placeholder="Написать сообщение…" autocomplete="off"><button aria-label="Отправить">➤</button></form></main>
+</div>
+<script>
+const data=[
+{id:1,name:"NEXUS",avatar:"N",time:"09:41",preview:"Добро пожаловать в NEXUS",messages:[{text:"Добро пожаловать! Это твой новый мессенджер.",mine:false,time:"09:40"},{text:"Проверка связи 👋",mine:true,time:"09:41"}]},
+{id:2,name:"Избранное",avatar:"★",time:"Вчера",preview:"Заметки и сохранённые сообщения",messages:[{text:"Здесь можно хранить важные сообщения и заметки.",mine:false,time:"Вчера"}]},
+{id:3,name:"Команда",avatar:"К",time:"Пн",preview:"Обсуждаем проект",messages:[{text:"Создаём NEXUS — шаг за шагом.",mine:false,time:"Пн"}]}
+];
+let active=1;const $=id=>document.getElementById(id);
+function renderChats(filter=""){ $("chats").innerHTML="";data.filter(c=>c.name.toLowerCase().includes(filter.toLowerCase())).forEach(c=>{const el=document.createElement("div");el.className="chat"+(c.id===active?" active":"");el.innerHTML='<div class="avatar"></div><div class="chat-info"><div class="chat-top"><span class="chat-name"></span><span class="time"></span></div><div class="preview"></div></div>';el.querySelector(".avatar").textContent=c.avatar;el.querySelector(".chat-name").textContent=c.name;el.querySelector(".time").textContent=c.time;el.querySelector(".preview").textContent=c.preview;el.onclick=()=>selectChat(c.id);$("chats").append(el)})}
+function selectChat(id){active=id;const c=data.find(x=>x.id===id);$("app").classList.add("open-chat");$("headName").textContent=c.name;$("headAvatar").textContent=c.avatar;$("messages").innerHTML="";c.messages.forEach(m=>addBubble(m.text,m.mine,m.time));renderChats();$("messages").scrollTop=$("messages").scrollHeight}
+function addBubble(text,mine,time){const b=document.createElement("div");b.className="bubble"+(mine?" mine":"");const body=document.createElement("span");body.textContent=text;const stamp=document.createElement("span");stamp.className="stamp";stamp.textContent=time;b.append(body,stamp);$("messages").append(b)}
+$("form").addEventListener("submit",e=>{e.preventDefault();const input=$("messageInput"),text=input.value.trim();if(!text)return;const c=data.find(x=>x.id===active);const time=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});c.messages.push({text,mine:true,time});c.preview=text;c.time=time;addBubble(text,true,time);input.value="";$("messages").scrollTop=$("messages").scrollHeight;renderChats()});
+$("search").addEventListener("input",e=>renderChats(e.target.value));$("back").onclick=()=>$("app").classList.remove("open-chat");renderChats();selectChat(1);
+</script>
+</body></html>
