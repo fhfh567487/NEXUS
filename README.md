@@ -34,9 +34,11 @@ The app is available at https://fhfh567487.github.io/NEXUS/.
 - Public shared room
 - Search for registered users and start a private chat
 - Persistent private and public messages
-- Realtime message updates
+- Realtime message updates and typing indicator
+- Edit and soft-delete your own messages
+- Emoji reactions (👍 ❤️ 😂 🔥)
 - Search in the currently open conversation
 
 ## Next steps
 
-Contacts, avatars, group chats, file uploads, password recovery, moderation, and stronger profile controls are not implemented yet. This is an early prototype, not a full Telegram replacement.
+Contacts, profile photos, group chats, file uploads, read receipts, voice/video calls, password recovery, moderation, and stronger profile controls are not implemented yet. This is an early prototype, not a full Telegram replacement.
