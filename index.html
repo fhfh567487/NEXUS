@@ -66,11 +66,93 @@ body.dark .modal-card input{background:#242f3d;color:#fff}
 body.dark .modal-head button{color:#fff}
 body.dark .user-result{color:#f5f7fa;border-bottom-color:#263442}
 body.dark .setting-row{color:#e8eef5}
+
+/* Pixel-focused Telegram Android layout pass */
+.brand{height:58px;flex:none;padding:0 16px 0 18px;display:flex;align-items:center;justify-content:space-between;color:var(--text)}
+.brand-title{font-size:20px;font-weight:700;letter-spacing:-.45px}
+.brand-actions,.chat-actions{display:flex;align-items:center;gap:8px}
+.header-action{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#77838e;font-size:26px;cursor:pointer}
+.header-action:active,.chat-actions button:active{background:#e8eef3}
+.new-chat{width:40px;height:40px;border-radius:50%;font-size:22px;background:#3390ec;color:#fff}
+.account{display:none}
+.search{height:42px;flex:none;margin:4px 12px 10px;width:calc(100% - 24px);border-radius:22px;background:#f1f3f5;padding:0 16px 0 42px;font-size:15px}
+.chats{padding:0 0 4px}
+.chat{min-height:76px;padding:9px 14px;gap:12px;border:0;border-radius:0;background:transparent}
+.chat:hover{background:#f5f7f9}
+.chat.active{background:#e9f4fb}
+.avatar{width:54px;height:54px;font-size:20px}
+.chat-top{gap:7px}
+.chat-name{font-size:15.5px;font-weight:650;letter-spacing:-.15px}
+.preview{font-size:13.5px;margin-top:4px;line-height:18px;color:#87939e}
+.time{font-size:11.5px;white-space:nowrap}
+.unread-badge{background:#3390ec}
+.bottom-nav{height:68px;flex:none;display:flex;align-items:center;justify-content:space-around;gap:2px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid rgba(130,145,158,.16)}
+.bottom-nav button{height:55px;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:15px;background:transparent;color:#84919d;font-size:11px;font-weight:550;padding:3px}
+.bottom-nav button span{font-size:21px;line-height:23px;margin:0}
+.bottom-nav button.active{background:rgba(51,144,236,.12);color:#248bd2}
+.main{background:#dfe7ed}
+.topbar{height:60px;flex:none;padding:0 12px;background:rgba(255,255,255,.96);box-shadow:0 1px 2px rgba(0,0,0,.06);gap:11px}
+.topbar .avatar{width:42px;height:42px}
+.chat-heading{flex:1;min-width:0}
+.topbar .chat-name{font-size:16px;font-weight:650}
+.status{font-size:12px;color:#7f8c98}
+.chat-actions button{width:36px;height:38px;border:0;border-radius:50%;background:transparent;color:#71808c;font-size:23px;cursor:pointer}
+.messages{padding:18px clamp(12px,3vw,42px);gap:7px;background-color:#dfe7ed;background-image:radial-gradient(rgba(157,174,187,.33) .7px,transparent .7px);background-size:20px 20px}
+.bubble{max-width:min(78%,560px);border-radius:13px;padding:8px 11px 6px;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.10)}
+.bubble.mine{background:#d9fdd3;border-bottom-right-radius:4px}
+.bubble:not(.mine){background:#fff;border-bottom-left-radius:4px}
+.sender{font-size:12px;color:#3390ec}
+.stamp{font-size:10.5px;color:#82919d}
+.composer{min-height:62px;flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:7px;background:rgba(255,255,255,.97);border:0}
+.composer input{height:43px;padding:0 17px;background:#f1f3f5;border-radius:23px;font-size:15px}
+.composer button{height:42px;min-height:42px;width:42px;border-radius:50%;background:transparent;color:#778692;font-size:22px;padding:0}
+#form button[type=submit],#form button:last-child{background:#3390ec;color:white}
+.overflow-menu{position:absolute;z-index:7;top:52px;right:12px;width:210px;padding:6px;background:rgba(255,255,255,.97);backdrop-filter:blur(22px);border:1px solid rgba(130,145,158,.18);border-radius:13px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.overflow-menu button{display:block;width:100%;border:0;border-radius:8px;background:transparent;color:#263440;text-align:left;padding:12px;font-size:14px}
+.overflow-menu button:active{background:#eaf3fa}
+.sidebar{position:relative}
+.modal-card,.auth-card{color:#17212b;background:#fff;border:1px solid #e7edf2}
+.modal-card input{background:#f1f3f5;color:#17212b}
+.user-result{color:#17212b;border-color:#edf0f2}
+.setting-row{color:#263440;border-color:#e8edf1}
+.setting-row small{color:#8996a3}
+@media(max-width:700px){
+ .app{grid-template-columns:1fr}
+ .sidebar{display:flex}
+ .main{display:none}
+ .app.open-chat .sidebar{display:none}
+ .app.open-chat .main{display:flex}
+ .brand{height:57px}
+ .search{margin-top:3px;margin-bottom:8px}
+ .chat{min-height:76px;padding:9px 13px}
+ .messages{padding:12px 8px}
+ .bubble{max-width:88%;font-size:15px}
+ .topbar{height:58px;padding:0 9px}
+ .composer{padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+ .bottom-nav{height:67px}
+}
+body.dark .bottom-nav{background:rgba(23,33,43,.94);border-color:rgba(180,195,210,.12)}
+body.dark .bottom-nav button.active{background:rgba(42,171,238,.16);color:#58b9f5}
+body.dark .search,body.dark .composer input{background:#242f3d;color:#f5f7fa}
+body.dark .chat.active{background:#223b50}
+body.dark .chat:hover{background:#202b36}
+body.dark .messages{background-color:#0e1621;background-image:radial-gradient(rgba(65,89,108,.24) .7px,transparent .7px)}
+body.dark .bubble:not(.mine){background:#182533;color:#f5f7fa}
+body.dark .bubble.mine{background:#2b5278;color:#fff}
+body.dark .topbar,body.dark .composer{background:rgba(23,33,43,.97)}
+body.dark .overflow-menu{background:rgba(23,33,43,.98);border-color:#344453}
+body.dark .overflow-menu button{color:#f5f7fa}
+body.dark .overflow-menu button:active{background:#263a4c}
+body.dark .header-action,body.dark .chat-actions button{color:#b2c0cb}
+body.dark .modal-card,body.dark .auth-card{background:#17212b;color:#f5f7fa}
+body.dark .modal-card input{background:#242f3d;color:#fff}
+body.dark .user-result{color:#f5f7fa;border-color:#263442}
+body.dark .setting-row{color:#e8eef5}
 </style></head>
 <body>
 <div class="auth-screen" id="authScreen"><form class="auth-card" id="authForm"><h1>NEXUS</h1><p id="authCaption">Войди или создай аккаунт, чтобы общаться.</p><input id="email" type="email" placeholder="Электронная почта" required autocomplete="email"><input id="password" type="password" placeholder="Пароль (минимум 6 символов)" required minlength="6" autocomplete="current-password"><input id="displayName" class="hidden" placeholder="Как тебя зовут?" maxlength="32" autocomplete="nickname"><button class="primary" id="authSubmit">Войти</button><button type="button" class="switch" id="authSwitch">Нет аккаунта? Зарегистрироваться</button><div class="notice" id="authNotice"></div><p style="font-size:11px">Сначала настрой Supabase по инструкции в README.</p></form></div>
-<div class="app" id="app"><aside class="sidebar"><div class="brand"><button class="menu-button" id="menuButton" aria-label="Меню">☰</button><span class="brand-title">NEXUS</span><button class="theme-toggle" id="themeToggle" title="Сменить тему">☾</button><button class="new-chat" id="newChat" title="Новый чат">✎</button></div><div class="account"><span id="accountName">Не авторизован</span><button class="logout" id="logout">Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="folder-tabs" id="folderTabs"><button class="selected">Все</button><button>Личные</button><button>Группы</button><button>Каналы</button></div><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>▤</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
-<main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">Сообщения в реальном времени</span><span class="typing" id="typingStatus"></span></div></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><button type="button" id="voiceButton" title="Записать голосовое">🎙</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
+<div class="app" id="app"><aside class="sidebar"><div class="brand"><span class="brand-title">NEXUS</span><div class="brand-actions"><button class="header-action" id="menuButton" aria-label="Дополнительные действия">⋮</button><button class="new-chat" id="newChat" title="Новое сообщение">✎</button></div></div><div class="overflow-menu hidden" id="overflowMenu"><button id="menuNewGroup">＋ Новая группа</button><button id="menuTheme">☾ Сменить тему</button><button id="menuLogout">↪ Выйти</button></div><input class="search" id="search" placeholder="Поиск" aria-label="Поиск"><div class="chats" id="chats"><div class="empty">Загрузка чатов…</div></div><section class="view-panel hidden" id="contactsView"></section><section class="view-panel hidden" id="settingsView"></section><section class="view-panel hidden" id="profileView"></section><nav class="bottom-nav" id="bottomNav"><button class="active" data-tab="chats"><span>▤</span>Чаты</button><button data-tab="contacts"><span>♙</span>Контакты</button><button data-tab="settings"><span>⚙</span>Настройки</button><button data-tab="profile"><span>●</span>Профиль</button></nav></aside>
+<main class="main"><header class="topbar"><button class="mobile-back" id="back" aria-label="Назад">‹</button><div class="avatar">N</div><div class="chat-heading"><div class="chat-name" id="chatTitle">Общая комната</div><div class="status"><span id="roomStatus">в сети</span><span class="typing" id="typingStatus"></span></div></div><div class="chat-actions"><button type="button" id="chatSearchButton" title="Поиск в чате">⌕</button><button type="button" id="chatMoreButton" title="Действия">⋮</button></div></header><section class="messages" id="messages"><div class="empty">Загрузка сообщений…</div></section><form class="composer" id="form"><button type="button" id="attachButton" title="Прикрепить файл">＋</button><button type="button" id="voiceButton" title="Записать голосовое">🎙</button><input type="file" id="fileInput" class="hidden" accept="image/*,video/mp4,audio/*,.pdf,.txt,.zip,.docx,.xlsx"><input id="messageInput" placeholder="Написать сообщение…" maxlength="4000" autocomplete="off"><button aria-label="Отправить">➤</button></form></main></div>
 <div class="modal hidden" id="newChatModal"><div class="modal-card"><div class="modal-head"><strong>Новый чат</strong><button id="startGroup" type="button" style="margin-left:auto;margin-right:12px;background:#24384b;color:#8ec5ff;border:0;border-radius:9px;padding:8px">Создать группу</button><button id="closeNewChat" aria-label="Закрыть">×</button></div><input id="userSearch" placeholder="Найти пользователя…"><div id="userResults"><div class="empty">Загрузка пользователей…</div></div></div></div>
 <div class="modal hidden" id="groupModal"><div class="modal-card"><div class="modal-head"><strong>Новая группа</strong><button id="closeGroup" aria-label="Закрыть">×</button></div><input id="groupTitle" maxlength="80" placeholder="Название группы"><input id="groupDescription" maxlength="250" placeholder="Описание (необязательно)"><div id="groupUsers"></div><button class="primary" id="createGroup" style="width:100%;margin-top:12px">Создать группу</button><div class="notice" id="groupNotice"></div></div></div>
 <script>
@@ -100,7 +182,15 @@ async function openConversation(c,title){currentConversation=c.id;currentGroupId
 async function refreshUsers(){const {data,error}=await client.from("profiles").select("id,display_name").neq("id",user.id).order("display_name").limit(100);if(error){$("userResults").textContent="Ошибка: "+error.message;return}allProfiles=data||[];renderUsers(allProfiles)}
 function renderUsers(list){const box=$("userResults");box.innerHTML="";if(!list.length){box.innerHTML='<div class="empty">Пользователей пока нет. Пусть кто-нибудь зарегистрируется 👀</div>';return}list.forEach(p=>{const b=document.createElement("button");b.className="user-result";const av=document.createElement("div");av.className="avatar";av.textContent=(p.display_name||"?").slice(0,1).toUpperCase();const name=document.createElement("span");name.textContent=p.display_name||"Пользователь";b.append(av,name);b.onclick=()=>createOrOpenChat(p);box.append(b)})}
 async function createOrOpenChat(p){if(!p||p.id===user.id)return;const first=[user.id,p.id].sort()[0],second=[user.id,p.id].sort()[1];let {data,error}=await client.from("conversations").select("id,user1_id,user2_id,created_at").eq("user1_id",first).eq("user2_id",second).maybeSingle();if(error){$("userResults").textContent="Ошибка: "+error.message;return}if(!data){const made=await client.from("conversations").insert({user1_id:first,user2_id:second}).select("id,user1_id,user2_id,created_at").single();data=made.data;if(made.error){const retry=await client.from("conversations").select("id,user1_id,user2_id,created_at").eq("user1_id",first).eq("user2_id",second).maybeSingle();if(retry.error||!retry.data){$("userResults").textContent="Не удалось создать чат: "+made.error.message;return}data=retry.data}}$("newChatModal").classList.add("hidden");await openConversation(data,p.display_name||"Пользователь")}
-$("newChat").onclick=async()=>{$("newChatModal").classList.remove("hidden");$("userSearch").value="";await refreshUsers()};
+
+$("menuButton").onclick=()=> $("overflowMenu").classList.toggle("hidden");
+$("menuTheme").onclick=()=>{$("themeToggle").click();$("overflowMenu").classList.add("hidden")};
+$("menuLogout").onclick=()=>{$("overflowMenu").classList.add("hidden");$("logout").click()};
+$("menuNewGroup").onclick=()=>{$("overflowMenu").classList.add("hidden");showGroupCreator()};
+document.addEventListener("click",e=>{if(!$("overflowMenu").contains(e.target)&&e.target!==$("menuButton"))$("overflowMenu").classList.add("hidden")});
+$("chatSearchButton").onclick=()=>{const q=prompt("Поиск по сообщениям в этом чате");if(q&&q.trim()){const found=messages.filter(m=>(m.content||"").toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()));render(found);$("roomStatus").textContent="Найдено: "+found.length+" · "+q.trim()}};
+$("chatMoreButton").onclick=()=>{const choice=prompt("Действия с чатом:\n1 — Обновить сообщения\n2 — Очистить поиск");if(choice==="1")loadMessages();if(choice==="2"){render();$("roomStatus").textContent="в сети"}};
+\n$("newChat").onclick=async()=>{$("newChatModal").classList.remove("hidden");$("userSearch").value="";await refreshUsers()};
 $("closeNewChat").onclick=()=>$("newChatModal").classList.add("hidden");
 $("newChatModal").onclick=e=>{if(e.target===$("newChatModal"))$("newChatModal").classList.add("hidden")};
 $("userSearch").oninput=e=>{const q=e.target.value.trim().toLocaleLowerCase();renderUsers(allProfiles.filter(p=>(p.display_name||"").toLocaleLowerCase().includes(q)))};
